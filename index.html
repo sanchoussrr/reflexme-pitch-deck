@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ReflexMe — Pitch Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --card: #1a1a24;
+      --accent: #7c3aed;
+      --accent2: #06b6d4;
+      --accent3: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 40px;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 900; font-size: 1.3rem; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.78rem;
+      padding: 6px 12px; border-radius: 20px; transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--border); }
+
+    /* ── SLIDES ── */
+    section {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 100px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container { max-width: 1100px; width: 100%; }
+
+    /* ── GLOW BLOBS ── */
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(100px); opacity: 0.15; pointer-events: none;
+    }
+
+    /* ── HERO ── */
+    #hero { background: var(--bg); text-align: center; }
+    #hero .blob1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -200px; }
+    #hero .blob2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; right: -100px; }
+
+    .badge {
+      display: inline-block; background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.4);
+      color: #a78bfa; font-size: 0.75rem; font-weight: 600;
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 24px;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -2px; margin-bottom: 24px;
+    }
+    h1 .grad {
+      background: linear-gradient(135deg, #a78bfa, #06b6d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--muted); max-width: 600px; margin: 0 auto 48px; line-height: 1.7;
+    }
+    .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 32px; border-radius: 50px; font-weight: 700;
+      font-size: 0.95rem; cursor: pointer; transition: all 0.25s; text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff; border: none;
+      box-shadow: 0 0 30px rgba(124,58,237,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(124,58,237,0.6); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--border); }
+
+    .stats-row {
+      display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+      margin-top: 80px; padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2.2rem; font-weight: 900; color: #a78bfa; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── SECTION HEADER ── */
+    .section-tag {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent2);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900; letter-spacing: -1.5px; line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: var(--muted); max-width: 600px;
+      line-height: 1.7; margin-bottom: 60px;
+    }
+
+    /* ── PROBLEM ── */
+    #problem { background: var(--surface); }
+    #problem .blob1 { width: 500px; height: 500px; background: #ef4444; top: -150px; right: -150px; opacity: 0.1; }
+
+    .problem-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+    .problem-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .problem-card:hover { transform: translateY(-4px); border-color: rgba(239,68,68,0.3); }
+    .problem-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .problem-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .problem-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── SOLUTION ── */
+    #solution { background: var(--bg); }
+    .solution-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    @media(max-width:768px){ .solution-split { grid-template-columns: 1fr; } }
+    .phone-mockup {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 36px; padding: 24px; aspect-ratio: 9/16; max-width: 280px; margin: auto;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 0 80px rgba(124,58,237,0.2);
+    }
+    .chat-bubble {
+      padding: 12px 16px; border-radius: 16px; font-size: 0.82rem; line-height: 1.5; max-width: 85%;
+    }
+    .chat-bubble.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .chat-bubble.ai { background: rgba(6,182,212,0.15); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .chat-bubble.ai strong { color: var(--accent2); }
+    .chat-label { font-size: 0.65rem; color: var(--muted); padding: 0 4px; }
+    .chat-label.right { text-align: right; }
+
+    /* ── FEATURES ── */
+    #features { background: var(--surface); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;
+    }
+    .feat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .feat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .feat-card:hover { transform: translateY(-4px); }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .feat-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feat-card p { color: var(--muted); font-size: 0.87rem; line-height: 1.6; }
+
+    /* ── MARKET ── */
+    #market { background: var(--bg); }
+    .market-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px;
+    }
+    @media(max-width:600px){ .market-grid { grid-template-columns: 1fr; } }
+    .market-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px 28px; text-align: center;
+      transition: transform 0.3s;
+    }
+    .market-card:hover { transform: translateY(-4px); }
+    .market-card .big { font-size: 2.8rem; font-weight: 900; line-height: 1; margin-bottom: 8px; }
+    .market-card .big.purple { color: #a78bfa; }
+    .market-card .big.cyan { color: var(--accent2); }
+    .market-card .big.green { color: var(--accent3); }
+    .market-card .label { color: var(--muted); font-size: 0.85rem; }
+    .market-card .sublabel { font-size: 0.75rem; color: var(--muted); margin-top: 4px; opacity: 0.7; }
+
+    /* ── BUSINESS MODEL ── */
+    #business { background: var(--surface); }
+    .tiers {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+    }
+    .tier {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 32px; text-align: center;
+      transition: transform 0.3s;
+    }
+    .tier.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 40px rgba(124,58,237,0.2);
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(79,70,229,0.05));
+    }
+    .tier:hover { transform: translateY(-4px); }
+    .tier-name { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; }
+    .tier-price { font-size: 2.5rem; font-weight: 900; margin-bottom: 4px; }
+    .tier-price span { font-size: 1rem; color: var(--muted); }
+    .tier-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+    .tier-features { list-style: none; text-align: left; }
+    .tier-features li { font-size: 0.85rem; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .tier-features li::before { content: '✓ '; color: var(--accent3); font-weight: 700; }
+
+    /* ── TRACTION ── */
+    #traction { background: var(--bg); }
+    .traction-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;
+    }
+    .traction-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px; text-align: center;
+    }
+    .traction-num { font-size: 3rem; font-weight: 900; color: #a78bfa; }
+    .traction-label { font-size: 0.8rem; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── CTA ── */
+    #cta {
+      background: var(--bg); text-align: center;
+      padding: 80px 40px 60px;
+      position: relative;
+    }
+    #cta .blob1 {
+      width: 800px; height: 800px;
+      background: var(--accent);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      opacity: 0.08;
+    }
+    #cta h2 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: 16px;
+    }
+    #cta .section-sub {
+      margin: 24px auto 48px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+    .contact-row {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      margin-top: 48px;
+    }
+    .contact-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 28px;
+      font-size: 0.9rem; color: var(--muted);
+    }
+    .contact-item strong {
+      color: var(--text); display: block;
+      font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV — remove Business and Team links -->
+<nav>
+  <div class="logo">Reflex<span>Me</span></div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#features">Features</a>
+    <a href="#market">Market</a>
+    <a href="#traction">Traction</a>
+    <a href="#cta">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="container fade-in">
+    <div class="badge">🧠 Mental Health · AI · 2026</div>
+    <h1>Your AI-Powered<br/><span class="grad">Mental Wellness</span><br/>Companion</h1>
+    <p class="hero-sub">ReflexMe delivers instant, private, and empathetic AI support — available 24/7 — bridging the gap between crisis and care.</p>
+    <div class="btn-group">
+      <a href="#solution" class="btn btn-primary">See How It Works</a>
+      <a href="#cta" class="btn btn-outline">Talk to Us</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">1B+</div><div class="stat-label">People lack mental health access</div></div>
+      <div class="stat"><div class="stat-num">$500B</div><div class="stat-label">Global market by 2030</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Always available support</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">API keys on client</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="blob blob1"></div>
+  <div class="container fade-in">
+    <div class="section-tag">The Problem</div>
+    <h2>Mental health care is<br/>broken & inaccessible</h2>
+    <p class="section-sub">Millions struggle in silence while existing solutions fail them at every turn.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">⏳</div>
+        <h3>Long Wait Times</h3>
+        <p>Average wait to see a therapist is 25 days. In crisis, people need help now — not next month.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💸</div>
+        <h3>Prohibitive Cost</h3>
+        <p>Therapy sessions cost $150–$300/hr. 60% of people who need mental health care can't afford it.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🔒</div>
+        <h3>Stigma & Privacy</h3>
+        <p>Fear of judgment stops people from seeking help. Existing apps harvest sensitive emotional data.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🌍</div>
+        <h3>Geographic Barriers</h3>
+        <p>Rural and underserved communities have virtually no access to licensed mental health professionals.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🕐</div>
+        <h3>No 24/7 Support</h3>
+        <p>Mental health crises don't follow office hours. Most platforms leave users without overnight support.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🌐</div>
+        <h3>Language Barriers</h3>
+        <p>Non-English speakers are largely excluded from quality mental health apps and resources.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container fade-in">
+    <div class="solution-split">
+      <div>
+        <div class="section-tag">The Solution</div>
+        <h2>AI support that<br/>actually gets you</h2>
+        <p class="section-sub" style="margin-bottom:32px;">ReflexMe uses GPT-powered empathetic AI routed through a secure backend — so conversations stay truly private.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:16px;">
+          <li style="display:flex;gap:14px;align-items:flex-start;">
+            <span style="font-size:1.4rem;">🛡️</span>
+            <div><strong>Zero-knowledge architecture</strong><br/><span style="color:var(--muted);font-size:0.87rem;">API keys never touch the client. All data encrypted in transit and at rest.</span></div>
+          </li>
+          <li style="display:flex;gap:14px;align-items:flex-start;">
+            <span style="font-size:1.4rem;">⚡</span>
+            <div><strong>Instant empathetic responses</strong><br/><span style="color:var(--muted);font-size:0.87rem;">Context-aware conversations with automatic retry and cold-start handling.</span></div>
+          </li>
+          <li style="display:flex;gap:14px;align-items:flex-start;">
+            <span style="font-size:1.4rem;">🚨</span>
+            <div><strong>Crisis detection</strong><br/><span style="color:var(--muted);font-size:0.87rem;">Automatic flagging and escalation paths when users are in acute distress.</span></div>
+          </li>
+          <li style="display:flex;gap:14px;align-items:flex-start;">
+            <span style="font-size:1.4rem;">🌐</span>
+            <div><strong>Multilingual by default</strong><br/><span style="color:var(--muted);font-size:0.87rem;">Supports any language automatically — no extra configuration needed.</span></div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="phone-mockup">
+          <span style="font-size:0.7rem;color:var(--muted);text-align:center;padding:4px 0;">ReflexMe · now</span>
+          <div class="chat-label right">You</div>
+          <div class="chat-bubble user">I've been feeling really overwhelmed and can't sleep…</div>
+          <div class="chat-label">ReflexMe AI</div>
+          <div class="chat-bubble ai"><strong>I hear you.</strong> That combination of overwhelm and sleep loss is really tough. Can you tell me a bit more about what's been weighing on you most?</div>
+          <div class="chat-label right">You</div>
+          <div class="chat-bubble user">Work pressure mostly. I feel like I'm failing.</div>
+          <div class="chat-label">ReflexMe AI</div>
+          <div class="chat-bubble ai">Those feelings are valid — and very common. Let's explore this together. <strong>You're not failing</strong>, you're overwhelmed. There's a difference. 💙</div>
+          <div style="margin-top:auto;background:rgba(124,58,237,0.1);border-radius:12px;padding:10px;font-size:0.75rem;color:var(--muted);">🔒 End-to-end secure · Private conversation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container fade-in">
+    <div class="section-tag">Features</div>
+    <h2>Everything you need,<br/>nothing you don't</h2>
+    <p class="section-sub">Built with enterprise-grade security and consumer-grade simplicity.</p>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>Secure Proxy Architecture</h3>
+        <p>All AI requests route through our hardened backend. API keys never exposed to the client — ever.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Real-time AI Responses</h3>
+        <p>Instant, context-aware replies with smart retry logic and automatic cold-start recovery.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💬</div>
+        <h3>Persistent Conversation Memory</h3>
+        <p>Last 10 messages kept in context — so the AI understands the full picture, not just your last message.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🌍</div>
+        <h3>Auto Multi-language</h3>
+        <p>Detects and responds in the user's language automatically. No settings, no friction.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔐</div>
+        <h3>Firebase Authentication</h3>
+        <p>Secure, battle-tested auth with OAuth and email — every request verified server-side.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🧹</div>
+        <h3>Input Sanitization</h3>
+        <p>Multi-layer injection prevention — HTML stripping, control character removal, length limits.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🚨</div>
+        <h3>Crisis Detection</h3>
+        <p>AI flags at-risk conversations in real-time and surfaces appropriate emergency resources.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📈</div>
+        <h3>Scalable Infrastructure</h3>
+        <p>Cloud-native backend with rate limiting, exponential backoff, and horizontal scaling support.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⏱️</div>
+        <h3>Smart Retry Engine</h3>
+        <p>3-tier retry with 2s→5s→10s backoff. Users never hit a dead end from transient failures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+  <div class="container fade-in">
+    <div class="section-tag">Market Opportunity</div>
+    <h2>Massive, urgent,<br/>and underserved</h2>
+    <p class="section-sub">The mental health crisis is a global emergency — and the market reflects it.</p>
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="big purple">$242B</div>
+        <div class="label">Current Global Market</div>
+        <div class="sublabel">Mental health apps & services (2025)</div>
+      </div>
+      <div class="market-card">
+        <div class="big cyan">$500B</div>
+        <div class="label">Projected by 2030</div>
+        <div class="sublabel">11% CAGR — fastest-growing health sector</div>
+      </div>
+      <div class="market-card">
+        <div class="big green">1B+</div>
+        <div class="label">Underserved People</div>
+        <div class="sublabel">No access to mental health care globally</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+      <div class="feat-card">
+        <div class="feat-icon">📱</div>
+        <h3>Mobile-first generation</h3>
+        <p>Gen Z and Millennials prefer app-based mental health support over in-person therapy (65% in 2024 surveys).</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🤖</div>
+        <h3>AI adoption accelerating</h3>
+        <p>AI mental health tools saw 340% user growth in 2024. ReflexMe is positioned at this intersection.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏢</div>
+        <h3>Enterprise demand rising</h3>
+        <p>73% of companies now prioritize employee mental health — creating a B2B channel alongside B2C.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA — keep only this, no buttons/cards -->
+<section id="cta">
+  <div class="blob blob1"></div>
+  <div class="container fade-in" style="text-align:center;">
+    <div class="section-tag">Get Involved</div>
+    <h2>Join us in making<br/><span style="background:linear-gradient(135deg,#a78bfa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">mental health</span><br/>accessible to all</h2>
+    <p class="section-sub" style="margin:24px auto 0;">We're raising our seed round to scale the platform globally.</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 <span>ReflexMe</span> · Built with care for mental wellness · All rights reserved</p>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
